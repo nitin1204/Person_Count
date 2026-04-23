@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>person_count</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+    <h1>Person Count</h1>
+    <form action="/count" method="POST" enctype="multipart/form-data">
+        <input type="file" name="file",placeholder="select file">
+        <button type="submit" name="button">Count</button>
+    </form>
+    {% if count is defined %}
+        <h2>Person Count: {{ count }}</h2>
+        <img src="{{url_for('static', filename=filename)}}" width="300"alt="">
+    {% endif %}
+    </div>
+</body>
+</html>
